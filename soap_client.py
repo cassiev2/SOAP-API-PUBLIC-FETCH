@@ -45,6 +45,11 @@ def get_location_details(zip_code: str):
     dict_reply = dict(
         zip_code=zip_code, latitude=float(latitude), longitude=float(longitude)
     )
+    # Validate that coordinates are real-world values.
+    if dict_reply["latitude"] < -90 or dict_reply["latitude"] > 90:
+        raise ValueError(f"Invalid latitude value: {dict_reply['latitude']}")
+    if dict_reply["longitude"] < -180 or dict_reply["longitude"] > 180:
+        raise ValueError(f"Invalid longitude value: {dict_reply['longitude']}")
 
     print(f"\nZIP Code: {zip_code}")
     print(f"Latitude: {dict_reply['latitude']}")
@@ -59,4 +64,4 @@ if __name__ == "__main__":
     try:
         get_location_details(zip_code)
     except Exception as exc:
-        print(f"Something went wrong: {exc}")
+        print(f"-- INVALID -- {exc}")
