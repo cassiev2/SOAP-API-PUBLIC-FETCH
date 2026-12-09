@@ -39,6 +39,8 @@ def get_location_details(zip_code: str):
     # Convert the XML string into a plain dict for easier use.
     root = ET.fromstring(xml_reply)
     lat_lon_list = root.findtext("latLonList")
+    if not lat_lon_list or not lat_lon_list.strip(","):
+        raise ValueError(f"No data found for the ZIP code {zip_code}.")
     latitude, longitude = lat_lon_list.split(",")
     dict_reply = dict(
         zip_code=zip_code, latitude=float(latitude), longitude=float(longitude)
