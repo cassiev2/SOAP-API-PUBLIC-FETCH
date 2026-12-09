@@ -25,6 +25,12 @@ def get_location_details(zip_code: str):
     SOAP service, prints the ZIP and the resulting latitude and longitude to the screen,
     and returns them as a plain Python dictionary.
     """
+    # zip code input validation for length, digits only, and not empty.
+    if not zip_code:
+        raise ValueError("Validation error: ZIP code is required.")
+    if len(zip_code) != 5 or not zip_code.isdigit():
+        raise ValueError("Validation error: ZIP code must be five digits.")
+
     # Call the SOAP operation - Zeep returns an XML string.
     xml_reply = service.LatLonListZipCode(
         zipCodeList=zip_code, XMLformat="DWML", listType=""
